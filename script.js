@@ -4,21 +4,24 @@ window.onload = function (params) {
   var width = (canvas.width = window.innerWidth);
   var height = (canvas.height = window.innerHeight);
 
-  var centerY = height * 0.5,
-    centerX = width * 0.5,
-    offset = height * 0.4,
-    speed = 0.1,
-    angle = 0;
+  var centerY = height / 2,
+    centerX = width / 2,
+    speed = 0.01,
+    angle = 0,
+    yRadius = (xRadius = 200),
+    x,
+    y;
 
   render();
 
   function render() {
-    var y = centerY + Math.sin(angle) * offset;
-
     context.clearRect(0, 0, width, height);
+    x = centerX + Math.cos(angle) * xRadius;
+    y = centerY + Math.sin(angle) * yRadius;
 
     context.beginPath();
-    context.arc(centerX, y, 50, 0, Math.PI * 2, false);
+
+    context.arc(x, y, 10, 0, Math.PI * 2, false);
     context.fill();
 
     angle += speed;
